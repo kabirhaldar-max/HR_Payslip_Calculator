@@ -1,0 +1,85 @@
+.mobile-menu-btn {
+  display: none;
+}
+
+.desktop-sidebar-toggle {
+  display: inline-flex;
+}
+
+.sidebar-backdrop {
+  display: none;
+}
+
+@media (max-width: 1080px) {
+  .calculator-workspace {
+    grid-template-columns: 1fr;
+  }
+  .calculator-editor-panel {
+    position: static;
+    max-height: none;
+  }
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .desktop-sidebar-toggle {
+    display: none;
+  }
+
+  .app-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    margin: 10px;
+    height: calc(100vh - 20px);
+    transform: translateX(calc(-100% - 20px));
+    width: var(--sidebar-width) !important;
+  }
+
+  .app-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-backdrop.open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 19, 29, 0.55);
+    backdrop-filter: blur(2px);
+    z-index: calc(var(--z-sidebar) - 1);
+  }
+
+  .app-main-wrapper {
+    padding: 10px 12px 20px 12px;
+  }
+
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-header {
+    padding: 0 var(--space-3);
+  }
+
+  .form-pair {
+    grid-template-columns: 1fr;
+  }
+
+  .payslip-totals-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .payslip-total-cell + .payslip-total-cell {
+    border-left: 0;
+    border-top: 1px solid var(--border-light);
+  }
+}
